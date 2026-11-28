@@ -1,0 +1,9 @@
+export type Story={id:string;title:string;category:string;subcategory:string;coverUrl?:string;body?:string;bodyText?:string;status?:"draft"|"published"|"soon";featured?:boolean;latestChapter?:string;nextChapterDate?:string;releaseDate?:string;teaser?:string;synopsis?:string;chapterCount?:number;order?:number;views:number;likes:number;comments:number;hasManagedEngagement?:boolean};
+export type Reader={name:string;email:string;isAdmin?:boolean};
+export type StoryComment={id:string;storyId:string;author:string;email:string;text:string;likedBy:string[]};
+export type PublicStoryComment={id:string;storyId:string;author:string;text:string;likes:number;likedByMe:boolean;canDelete:boolean;createdAt:string;avatarUrl?:string|null;displayOrder?:number;isManaged?:boolean};
+export type ModeratedStoryComment=PublicStoryComment&{status:"published"|"hidden"};
+export type StoryLikeState={likes:number;likedByMe:boolean};
+export type StoryEngagementAuditEntry={actor:"admin";action:"promotionalViews"|"promotionalLikes"|"reconcileLikes";previousValue:number;newValue:number;reason:string;createdAt:string};
+export type AdminStoryEngagement={storyId:string;title:string;genuineLikes:number;storedLikes:number;promotionalViews:number;promotionalLikes:number;audit:StoryEngagementAuditEntry[]};
+export type Chapter={title:string;html:string};
